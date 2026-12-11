@@ -18,6 +18,7 @@ public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 1001;
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
+    private boolean immersiveEnabled = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,6 +27,7 @@ public class MainActivity extends Activity {
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(8, 11, 18));
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -40,7 +42,7 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
-            public boolean onShowFileChooser(WebView webView,
+            public boolean onShowFileChooser(WebView view,
                     ValueCallback<Uri[]> callback,
                     FileChooserParams fileChooserParams) {
                 if (filePathCallback != null) {
@@ -95,19 +97,56 @@ public class MainActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(flags);
     }
 
+    @SuppressWarnings("deprecation")
+    private void setImmersive(boolean enabled) {
+        immersiveEnabled = enabled;
+        View decor = getWindow().getDecorView();
+        int flags = decor.getSystemUiVisibility();
+        int immersiveFlags = View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+        if (enabled) {
+            flags |= immersiveFlags;
+        } else {
+            flags &= ~immersiveFlags;
+        }
+        decor.setSystemUiVisibility(flags);
+    }
+
     private class AndroidDexBridge {
         @JavascriptInterface
         public void setSystemBars(final String theme) {
             runOnUiThread(() -> applySystemBars(theme));
+        }
+
+        @JavascriptInterface
+        public void setImmersive(final boolean enabled) {
+            runOnUiThread(() -> MainActivity.this.setImmersive(enabled));
+        }
+
+        @JavascriptInterface
+        public void openExternal(final String rawUrl) {
+            runOnUiThread(() -> {
+                try {
+                    Uri uri = Uri.parse(rawUrl);
+                    if (!"https".equalsIgnoreCase(uri.getScheme())
+                            && !"http".equalsIgnoreCase(uri.getScheme())) {
+                        return;
+                    }
+                    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                    startActivity(intent);
+                } catch (Exception ignored) {
+                    // The external browser may not be available on the device.
+                }
+            });
         }
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != FILE_CHOOSER_REQUEST) return;
+        if (requestCode != FILE_CHOOSER_REQUEST || filePathCallback == null) return;
 
-        if (filePathCallback == null) return;
         Uri[] results = null;
         if (resultCode == RESULT_OK && data != null) {
             if (data.getClipData() != null) {
@@ -126,18 +165,22 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null) {
-            webView.evaluateJavascript(
-                    "(function(){var w=document.getElementById('appWindow');" +
-                    "var m=document.getElementById('startMenu');" +
-                    "if(w&&w.classList.contains('show')){w.classList.remove('show');return 'handled';}" +
-                    "if(m&&m.classList.contains('show')){m.classList.remove('show');return 'handled';}" +
-                    "return 'exit';})()",
-                    value -> { if ("\"exit\"".equals(value)) finish(); }
-            );
-        } else {
+        if (webView == null) {
             super.onBackPressed();
+            return;
         }
+        webView.evaluateJavascript(
+                "window.__androidDexCloseTopWindow ? window.__androidDexCloseTopWindow() : false",
+                value -> {
+                    if ("false".equals(value)) {
+                        if (immersiveEnabled) {
+                            setImmersive(false);
+                        } else {
+                            finish();
+                        }
+                    }
+                }
+        );
     }
 
     @Override

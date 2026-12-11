@@ -1,37 +1,45 @@
-# Android Dex — Phase 2 Upgrade
+# Android Dex — Phase 3 Desktop Environment
 
-## Fitur yang tersedia
-- Cinematic intro dengan background hitam dan tulisan putih.
-- Mode Dark dan Light, termasuk warna system bar Android; pilihan disimpan otomatis.
-- Desktop responsive dengan taskbar, Start Menu, pencarian aplikasi, dan jam/tanggal.
-- File Manager: membuka pemilih dokumen Android, memilih beberapa file, serta melihat pratinjau gambar dan file teks.
-- Notes: menyimpan catatan otomatis di penyimpanan lokal aplikasi.
-- Calculator: operasi dasar dan tanda kurung.
-- Settings: ganti tema dan putar ulang cinematic intro.
-- Connect: pemeriksaan status online/offline dan keterangan status fitur koneksi.
-- GitHub Actions untuk membuat debug APK.
+## Desktop features
+- Full desktop workspace with wallpaper, desktop icons, clock/date and Windows-inspired centered taskbar.
+- Start Menu with app search and pinned applications.
+- Mouse/trackpad pointer with arrow and hand states. Touchscreen taps are supported, with a short tap indicator.
+- Built-in app windows support moving, resizing, minimize, maximize, restore, close, focus and multiple open windows.
+- Desktop icons use double-click with a mouse and single tap on a touchscreen.
+- Desktop right-click context menu and `Ctrl + Space` shortcut to open Start.
+- Dark/Light themes with automatic local preference and Android system-bar color updates.
+- Cinematic black startup screen with white ANDROID DEX lettering.
+- Built-in apps: This PC, File Explorer, Browser shortcut, Notes, Calculator, Settings, Network and About.
+- Notes are saved locally. Calculator supports basic arithmetic, brackets and percentages.
+- File Explorer opens Android's document picker and previews selected images and small text files.
+- Browser app sends searches/URLs to the Android default browser.
+- Optional fullscreen mode hides Android status/navigation bars; swipe from screen edges to reveal system UI again.
 
-## Build APK dari Termux melalui GitHub Actions
-Build Android SDK dilakukan di GitHub Actions, jadi Android SDK penuh tidak perlu dipasang di HP.
-
-1. Ekstrak folder project.
-2. Masuk ke folder `AndroidDex-Phase1` di Termux.
-3. Jalankan:
+## Update your existing Termux project
+The ZIP keeps the existing project folder name `AndroidDex-Phase1` so you can copy the files over your current Git repository.
 
 ```bash
+cd ~/storage/downloads
+unzip -o AndroidDex-Phase3.zip -d AndroidDex-Phase3
+cp -r AndroidDex-Phase3/AndroidDex-Phase1/. AndroidDex-Phase1/
+cd AndroidDex-Phase1
 git status
 git add .
-git commit -m "Android Dex Phase 2 upgrade"
+git commit -m "Android Dex Phase 3 desktop environment"
 git push
 ```
 
-4. Buka `https://github.com/USERNAME/AndroidDex/actions`.
-5. Pilih workflow **Build Android Dex APK**. Workflow berjalan otomatis setelah push ke branch `main`.
-6. Buka run terbaru yang berstatus hijau, lalu unduh artifact **AndroidDex-debug-apk**.
-7. Ekstrak artifact dan pasang `app-debug.apk` di Android.
+GitHub Actions runs automatically after pushing to `main`:
+1. Open the repository's **Actions** tab.
+2. Open the newest successful **Build Android Dex APK** run.
+3. Download the `AndroidDex-debug-apk` artifact.
+4. Extract it and install `app-debug.apk` on the Android device.
 
-## Catatan kemampuan
-- File Manager hanya membaca file yang dipilih sendiri melalui pemilih dokumen Android. File tidak diunggah ke server.
-- Notes disimpan lokal di WebView menggunakan localStorage. Menghapus data aplikasi dapat menghapus catatan.
-- Connect saat ini memeriksa status jaringan perangkat. Wireless screen mirroring, aplikasi Windows receiver, dan jalur USB data belum diimplementasikan pada build ini.
-- Build yang dihasilkan workflow adalah debug APK untuk pengujian, belum release APK bertanda tangan.
+## Important platform limits
+- This is a desktop-style environment hosted inside Android, not Windows itself.
+- Built-in Dex apps run in movable/resizable Dex windows. Other installed Android apps do not automatically become independent PC windows.
+- The mouse cursor is rendered by the Dex UI when a mouse/trackpad sends pointer events. A touchscreen remains tap-driven.
+- File Explorer only displays files explicitly selected with Android's document picker; it does not scan private storage.
+- Browser searches open in the device's default browser.
+- Wireless screen mirroring, a Windows receiver application, USB desktop streaming and native Windows program compatibility are not implemented in this build.
+- The Actions workflow produces a debug APK for testing, not a signed release APK.
