@@ -1,68 +1,231 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#080c14">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="color-scheme" content="dark light">
 <title>Android Dex</title>
 <style>
-:root{--bg:#080c14;--panel:rgba(22,30,45,.78);--line:rgba(255,255,255,.12);--cyan:#72e4ff;--violet:#9a8cff;--text:#f4f7ff;--muted:#9ba8bd}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
-button{font:inherit;color:inherit;border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:12px;padding:11px 14px}
-button:active{transform:scale(.97)}
-#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#1c2b45 0%,#0b1220 42%,#05070c 100%);transition:opacity .8s ease,visibility .8s}
-.intro-inner{text-align:center;padding:24px;animation:rise 1.2s both}
-.logo{font-size:clamp(36px,9vw,76px);font-weight:800;letter-spacing:.16em;background:linear-gradient(100deg,#fff 10%,#8deaff 42%,#a99aff 68%,#fff 90%);background-size:220% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 2.4s linear infinite}
-.tag{margin-top:14px;color:#aebbd0;letter-spacing:.28em;font-size:10px}
-.loader{width:150px;height:2px;margin:30px auto 0;background:#26364b;overflow:hidden;border-radius:4px}
-.loader:after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--cyan),var(--violet));animation:load 2.5s ease forwards}
-@keyframes shine{to{background-position:220% center}}@keyframes load{to{width:100%}}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-#desktop{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:radial-gradient(ellipse at 18% 22%,rgba(52,112,160,.32),transparent 38%),radial-gradient(ellipse at 82% 78%,rgba(102,75,170,.28),transparent 42%),linear-gradient(135deg,#101b2b,#080c14 65%)}
-#desktop.ready{opacity:1}
-.topbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(5,9,16,.3);backdrop-filter:blur(18px)}
-.brand{font-weight:750;letter-spacing:.12em;font-size:12px}.status{font-size:11px;color:var(--muted)}
-.workspace{height:calc(100% - 100px);padding:20px;display:flex;flex-direction:column;gap:16px}
-.welcome{margin:auto 0;max-width:560px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.25em}.welcome h1{font-size:clamp(30px,7vw,58px);line-height:1.02;margin:12px 0}.welcome p{color:var(--muted);line-height:1.6;max-width:460px;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
-.card{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);backdrop-filter:blur(18px);min-height:88px;transition:transform .2s,border-color .2s}
-.card:active{transform:scale(.98);border-color:var(--cyan)}.card b{display:block;font-size:13px;margin-bottom:7px}.card span{font-size:11px;color:var(--muted)}
-.taskbar{position:absolute;bottom:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-top:1px solid var(--line);background:rgba(5,9,16,.68);backdrop-filter:blur(22px)}
-.start{width:38px;height:36px;border-radius:12px;border:1px solid rgba(114,228,255,.35);background:linear-gradient(135deg,rgba(114,228,255,.2),rgba(154,140,255,.2));font-weight:bold}
-.pill{font-size:10px;color:var(--muted);padding:8px 12px;border:1px solid var(--line);border-radius:20px}
-@media(min-width:700px){.workspace{padding:5vh 7vw}.cards{grid-template-columns:repeat(4,minmax(130px,1fr));max-width:900px}.welcome{margin:5vh 0 2vh}.topbar{padding:0 28px}}
+:root{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{background:var(--bg);color:var(--text);user-select:none;-webkit-tap-highlight-color:transparent}
+:root[data-theme="dark"]{--bg:#080b12;--surface:rgba(18,25,39,.88);--surface-2:rgba(28,38,56,.82);--surface-solid:#121a29;--line:rgba(255,255,255,.11);--text:#f4f7fc;--muted:#9ba9bd;--subtle:#69788e;--accent:#83e7ff;--accent2:#a99aff;--desktop-a:#13243a;--desktop-b:#090d17;--task:rgba(7,11,19,.82);--shadow:0 24px 80px rgba(0,0,0,.42);--field:rgba(255,255,255,.055);--good:#75e0b0}
+:root[data-theme="light"]{--bg:#eef2f8;--surface:rgba(255,255,255,.9);--surface-2:rgba(246,249,255,.94);--surface-solid:#fff;--line:rgba(27,43,66,.13);--text:#172235;--muted:#607087;--subtle:#8b98aa;--accent:#087fba;--accent2:#6554c9;--desktop-a:#dbe8f7;--desktop-b:#eef2f8;--task:rgba(255,255,255,.86);--shadow:0 24px 80px rgba(35,54,83,.18);--field:rgba(29,53,84,.055);--good:#138b61}
+button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#000;color:#fff;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{text-align:center;padding:24px;animation:introRise 1s cubic-bezier(.2,.8,.2,1) both}.intro-logo{color:#fff;font-size:clamp(34px,9vw,78px);font-weight:850;letter-spacing:.17em;text-indent:.17em;text-shadow:0 0 34px rgba(255,255,255,.13)}.intro-sub{margin-top:13px;color:rgba(255,255,255,.58);font-size:9px;letter-spacing:.34em;text-indent:.34em}.intro-line{height:2px;width:min(180px,48vw);margin:34px auto 0;background:rgba(255,255,255,.14);overflow:hidden}.intro-line:after{content:"";display:block;height:100%;width:0;background:#fff;animation:introLoad 2.05s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes introRise{from{opacity:0;transform:translateY(18px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}@keyframes introLoad{to{width:100%}}
+#desktop{position:absolute;inset:0;opacity:0;transition:opacity .65s ease;background:radial-gradient(ellipse at 12% 16%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 38%),radial-gradient(ellipse at 88% 84%,color-mix(in srgb,var(--accent2) 13%,transparent),transparent 43%),linear-gradient(135deg,var(--desktop-a),var(--desktop-b) 68%)}#desktop.ready{opacity:1}
+.topbar{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface-solid) 48%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.brand{font-size:12px;font-weight:850;letter-spacing:.13em;display:flex;align-items:center;gap:9px}.brand-mark{color:var(--accent);font-size:18px}.top-actions{display:flex;align-items:center;gap:8px}.clock{font-size:11px;color:var(--muted);text-align:right;line-height:1.35}.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:12px;background:var(--field);display:grid;place-items:center;font-size:16px;transition:.18s}.icon-btn:active,.quick-card:active,.task-btn:active{transform:scale(.96)}
+.workspace{height:calc(100% - 108px);overflow:auto;padding:clamp(18px,4vh,38px) clamp(18px,6vw,76px);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.75fr);gap:clamp(18px,4vw,54px);align-items:center}.hero{max-width:720px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.25em;color:var(--accent);text-transform:uppercase}.hero h1{font-size:clamp(34px,6.8vw,68px);letter-spacing:-.045em;line-height:.99;margin:16px 0}.hero h1 span{color:var(--accent)}.hero p{max-width:520px;color:var(--muted);line-height:1.7;font-size:13px;margin:0 0 24px}.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:600px}.quick-card{min-height:96px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--surface);backdrop-filter:blur(18px);box-shadow:0 10px 28px rgba(0,0,0,.045);transition:transform .18s,border-color .18s,background .18s}.quick-card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-2px)}.quick-icon{display:block;font-size:20px;margin-bottom:10px}.quick-card strong{display:block;font-size:12px;margin-bottom:5px}.quick-card small{display:block;color:var(--muted);font-size:10px;line-height:1.4}
+.side-column{display:grid;gap:12px;align-content:center}.widget{padding:17px;border:1px solid var(--line);border-radius:20px;background:var(--surface);backdrop-filter:blur(20px);box-shadow:0 12px 34px rgba(0,0,0,.045)}.widget-label{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.19em;text-transform:uppercase}.widget-time{font-size:clamp(26px,4vw,38px);font-weight:750;letter-spacing:-.04em;margin-top:8px}.widget-date{font-size:11px;color:var(--muted);margin-top:3px}.status-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-size:11px}.status-dot{width:7px;height:7px;border-radius:100%;background:var(--good);display:inline-block;margin-right:7px;box-shadow:0 0 12px color-mix(in srgb,var(--good) 65%,transparent)}.status-value{color:var(--muted)}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-top:1px solid var(--line);background:var(--task);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}.task-btn{height:38px;min-width:40px;padding:0 12px;border:1px solid var(--line);border-radius:13px;background:var(--field);font-size:15px;transition:transform .18s}.task-btn.start{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));background:color-mix(in srgb,var(--accent) 13%,var(--surface));font-weight:900}.task-btn.active{color:var(--accent);border-color:var(--accent)}.task-label{font-size:9px;color:var(--muted);letter-spacing:.12em;margin-left:5px}
+#startMenu{position:absolute;z-index:30;left:12px;bottom:64px;width:min(360px,calc(100% - 24px));padding:17px;border:1px solid var(--line);border-radius:22px;background:var(--surface-solid);box-shadow:var(--shadow);backdrop-filter:blur(25px);display:none;animation:pop .18s ease}#startMenu.show{display:block}.menu-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.menu-head strong{font-size:13px}.menu-head span{font-size:10px;color:var(--muted)}.searchbox{width:100%;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:0 12px;color:var(--text);font-size:12px;outline:none}.launcher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.launcher-item{border:1px solid var(--line);border-radius:14px;background:var(--field);padding:13px 7px;text-align:center;font-size:10px}.launcher-item span{display:block;font-size:21px;margin-bottom:7px}.launcher-item:hover{border-color:var(--accent)}
+#appWindow{position:absolute;z-index:50;left:50%;top:50%;width:min(620px,calc(100% - 24px));max-height:calc(100% - 130px);transform:translate(-50%,-50%) scale(.97);display:none;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--surface-solid);box-shadow:var(--shadow);animation:windowIn .2s ease forwards}#appWindow.show{display:flex;flex-direction:column}.window-head{height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 18px;border-bottom:1px solid var(--line);background:var(--surface)}.window-title{font-size:12px;font-weight:800;display:flex;align-items:center;gap:9px}.window-actions{display:flex;gap:7px}.window-close{width:30px;height:30px;border:1px solid var(--line);border-radius:10px;background:var(--field)}.window-body{padding:18px;overflow:auto;max-height:calc(100vh - 210px);font-size:12px}.app-description{color:var(--muted);line-height:1.6;margin:0 0 15px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0}.setting-row strong{display:block;font-size:12px}.setting-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.segmented{display:flex;gap:5px;padding:4px;background:var(--field);border:1px solid var(--line);border-radius:12px}.segmented button{border:0;border-radius:9px;padding:8px 11px;background:transparent;font-size:10px;color:var(--muted)}.segmented button.selected{background:var(--surface-2);color:var(--text);box-shadow:0 2px 9px rgba(0,0,0,.08)}.primary-btn,.secondary-btn{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--accent) 13%,var(--surface));font-size:11px;font-weight:750}.secondary-btn{border-color:var(--line);background:var(--field);font-weight:600}.notes-area{width:100%;min-height:210px;resize:vertical;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--text);font-size:13px;line-height:1.6;outline:none;user-select:text}.save-state{color:var(--good);font-size:10px;margin-top:9px}.calc-display{width:100%;height:58px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--text);text-align:right;padding:0 14px;font-size:25px;letter-spacing:.03em;margin-bottom:10px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc-grid button{height:48px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:15px}.calc-grid button.operator{color:var(--accent)}.calc-grid button.equals{background:var(--accent);color:#06111a;font-weight:850}.file-toolbar{display:flex;gap:8px;align-items:center;margin-bottom:13px;flex-wrap:wrap}.file-list{display:grid;gap:8px}.file-item{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--field)}.file-icon{font-size:20px}.file-meta{min-width:0;flex:1}.file-meta strong{display:block;font-size:11px;overflow-wrap:anywhere}.file-meta small{color:var(--muted);font-size:10px}.file-empty{padding:30px 15px;border:1px dashed var(--line);border-radius:15px;text-align:center;color:var(--muted);line-height:1.7}.file-preview{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--field);max-height:210px;overflow:auto;user-select:text}.file-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;color:var(--muted)}.file-preview img{max-width:100%;max-height:180px;display:block;margin:auto;border-radius:8px}.connect-state{padding:16px;border-radius:16px;background:var(--field);border:1px solid var(--line);margin-bottom:12px}.connect-state strong{display:block;font-size:13px;margin:8px 0 4px}.connect-state p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}.info-note{padding:12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));color:var(--muted);line-height:1.6;font-size:10px;margin-top:12px}
+#toast{position:absolute;z-index:100;left:50%;bottom:68px;transform:translateX(-50%) translateY(8px);max-width:calc(100% - 28px);padding:11px 15px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:13px;background:var(--surface-solid);color:var(--text);font-size:11px;text-align:center;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}@keyframes windowIn{to{transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:700px){.workspace{grid-template-columns:1fr;align-content:start;gap:16px;padding:24px 18px 20px}.hero{margin:auto 0 0}.hero h1{font-size:clamp(37px,10vw,54px);margin:12px 0}.hero p{font-size:12px;margin-bottom:18px}.quick-grid{gap:9px}.quick-card{min-height:83px;padding:12px}.quick-icon{font-size:18px;margin-bottom:7px}.side-column{grid-template-columns:1fr 1fr;gap:9px}.widget{padding:13px}.widget-time{font-size:24px}.widget-date{font-size:9px}.task-label{display:none}.topbar{height:50px;padding:0 12px}.workspace{height:calc(100% - 104px)}.taskbar{height:54px}}
+@media(max-height:650px) and (min-width:701px){.workspace{padding-top:12px;padding-bottom:12px}.hero h1{font-size:42px;margin:8px 0}.hero p{margin-bottom:12px}.quick-card{min-height:78px}.widget{padding:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="intro" aria-label="Android Dex cinematic intro">
-  <div class="intro-inner">
-    <div class="logo">ANDROID DEX</div>
-    <div class="tag">YOUR PHONE. YOUR DESKTOP.</div>
-    <div class="loader"></div>
-  </div>
-</div>
+<div id="intro" aria-label="Android Dex cinematic intro"><div class="intro-inner"><div class="intro-logo">ANDROID DEX</div><div class="intro-sub">YOUR PHONE. YOUR DESKTOP.</div><div class="intro-line"></div></div></div>
 <main id="desktop">
-  <header class="topbar"><div class="brand">✦ ANDROID DEX</div><div class="status" id="clock">Starting desktop…</div></header>
+  <header class="topbar"><div class="brand"><span class="brand-mark">✦</span> ANDROID DEX</div><div class="top-actions"><div class="clock" id="clock">--:--</div><button class="icon-btn" id="themeQuick" aria-label="Ganti tema" title="Ganti tema">☼</button><button class="icon-btn" id="settingsQuick" aria-label="Pengaturan" title="Pengaturan">⚙</button></div></header>
   <section class="workspace">
-    <div class="welcome">
-      <div class="eyebrow">PERSONAL DESKTOP ENVIRONMENT</div>
-      <h1>A bigger space<br>to do more.</h1>
-      <p>Welcome to Android Dex. This is the first desktop shell. Wireless display, Windows receiver and USB data connection will be added in later development phases.</p>
-      <div class="cards">
-        <button class="card" onclick="notify('File Manager is planned for Phase 2.')"><b>▤ File Manager</b><span>Browse your files</span></button>
-        <button class="card" onclick="notify('Connection setup arrives in Phase 3.')"><b>⌁ Connect</b><span>Wi-Fi / USB receiver</span></button>
-        <button class="card" onclick="notify('Settings module is planned for Phase 2.')"><b>⚙ Settings</b><span>Personalize desktop</span></button>
-        <button class="card" onclick="notify('App launcher arrives in Phase 2.')"><b>▦ Apps</b><span>Desktop applications</span></button>
+    <div class="hero"><div class="eyebrow">PERSONAL DESKTOP ENVIRONMENT</div><h1>A bigger space<br>to <span>do more.</span></h1><p>Selamat datang di Android Dex. Ruang kerja baru di ponselmu, dengan tampilan desktop yang bisa kamu atur sendiri.</p>
+      <div class="quick-grid">
+        <button class="quick-card" data-app="files"><span class="quick-icon">▤</span><strong>File Manager</strong><small>Pilih dan lihat file dari perangkat</small></button>
+        <button class="quick-card" data-app="connect"><span class="quick-icon">⌁</span><strong>Connect</strong><small>Status koneksi dan panduan receiver</small></button>
+        <button class="quick-card" data-app="settings"><span class="quick-icon">⚙</span><strong>Settings</strong><small>Tema dan preferensi desktop</small></button>
+        <button class="quick-card" data-app="apps"><span class="quick-icon">▦</span><strong>Apps</strong><small>Buka aplikasi bawaan Dex</small></button>
       </div>
     </div>
+    <aside class="side-column">
+      <div class="widget"><div class="widget-label">Local time</div><div class="widget-time" id="bigClock">--:--</div><div class="widget-date" id="dateText">Memuat tanggal…</div></div>
+      <div class="widget"><div class="widget-label">System overview</div><div class="status-row"><span><i class="status-dot"></i>Desktop shell</span><span class="status-value">Ready</span></div><div class="status-row"><span>Appearance</span><span class="status-value" id="themeStatus">Dark</span></div><div class="status-row"><span>Connection</span><span class="status-value" id="networkStatus">Checking…</span></div></div>
+    </aside>
   </section>
-  <nav class="taskbar"><button class="start" onclick="notify('Start Menu will be built in Phase 2.')">✦</button><span class="pill">ANDROID DEX · PHASE 1</span></nav>
+  <nav class="taskbar"><button class="task-btn start" id="startButton" aria-label="Start menu">✦</button><button class="task-btn" data-app="files" aria-label="File Manager">▤</button><button class="task-btn" data-app="notes" aria-label="Notes">▧</button><button class="task-btn" data-app="calculator" aria-label="Calculator">＋</button><span class="task-label">ANDROID DEX</span></nav>
 </main>
+<div id="startMenu"><div class="menu-head"><strong>Start</strong><span>ANDROID DEX</span></div><input class="searchbox" id="appSearch" type="search" placeholder="Cari aplikasi…" autocomplete="off"><div class="launcher-grid" id="launcherGrid">
+  <button class="launcher-item" data-app="files"><span>▤</span>Files</button><button class="launcher-item" data-app="notes"><span>▧</span>Notes</button><button class="launcher-item" data-app="calculator"><span>＋</span>Calculator</button><button class="launcher-item" data-app="settings"><span>⚙</span>Settings</button><button class="launcher-item" data-app="connect"><span>⌁</span>Connect</button><button class="launcher-item" data-app="about"><span>✦</span>About Dex</button>
+</div></div>
+<section id="appWindow" role="dialog" aria-modal="true" aria-labelledby="windowTitle"><header class="window-head"><div class="window-title" id="windowTitle"><span>✦</span><b>Android Dex</b></div><div class="window-actions"><button class="window-close" id="windowClose" aria-label="Tutup">✕</button></div></header><div class="window-body" id="windowBody"></div></section>
+<input id="deviceFilePicker" type="file" multiple hidden>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
-const intro=document.getElementById('intro'), desktop=document.getElementById('desktop');
-setTimeout(()=>{intro.style.opacity='0';intro.style.visibility='hidden';desktop.classList.add('ready')},3200);
-function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'  ·  '+d.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'});}
-tick();setInterval(tick,15000);
-function notify(message){let n=document.getElementById('toast');if(!n){n=document.createElement('div');n.id='toast';n.style.cssText='position:absolute;bottom:68px;left:50%;transform:translateX(-50%);padding:12px 16px;border:1px solid rgba(114,228,255,.35);border-radius:14px;background:rgba(15,24,38,.94);color:#eef7ff;font-size:12px;max-width:90%;text-align:center;z-index:5';document.body.appendChild(n)}n.textContent=message;n.style.opacity='1';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>n.style.opacity='0',2600)}
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const intro = document.getElementById('intro');
+  const desktop = document.getElementById('desktop');
+  const appWindow = document.getElementById('appWindow');
+  const windowTitle = document.getElementById('windowTitle');
+  const windowBody = document.getElementById('windowBody');
+  const startMenu = document.getElementById('startMenu');
+  const toast = document.getElementById('toast');
+  const filePicker = document.getElementById('deviceFilePicker');
+  let toastTimer = null;
+  let selectedFiles = [];
+  let currentFileUrl = null;
+
+  const appInfo = {
+    files: ['▤','File Manager'], notes: ['▧','Notes'], calculator: ['＋','Calculator'],
+    settings: ['⚙','Settings'], connect: ['⌁','Connect'], apps: ['▦','Apps'], about: ['✦','About Android Dex']
+  };
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+  function setTheme(theme, announce = true) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('androidDexTheme', next); } catch (_) {}
+    document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#080b12' : '#eef2f8';
+    document.getElementById('themeStatus').textContent = next === 'dark' ? 'Dark' : 'Light';
+    document.getElementById('themeQuick').textContent = next === 'dark' ? '☼' : '☾';
+    if (window.AndroidDex && typeof AndroidDex.setSystemBars === 'function') AndroidDex.setSystemBars(next);
+    if (announce) showToast(`Mode ${next === 'dark' ? 'gelap' : 'terang'} aktif`);
+    if (appWindow.classList.contains('show') && appWindow.dataset.app === 'settings') renderSettings();
+  }
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('androidDexTheme') || 'dark'; } catch (_) {}
+  setTheme(savedTheme, false);
+
+  function updateClock() {
+    const now = new Date();
+    const time = now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+    const date = now.toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    document.getElementById('clock').textContent = time + ' · ' + now.toLocaleDateString('id-ID', {day:'numeric', month:'short'});
+    document.getElementById('bigClock').textContent = time;
+    document.getElementById('dateText').textContent = date;
+    document.getElementById('networkStatus').textContent = navigator.onLine ? 'Online' : 'Offline';
+  }
+  updateClock(); setInterval(updateClock, 15000);
+  window.addEventListener('online', updateClock); window.addEventListener('offline', updateClock);
+  setTimeout(() => { intro.classList.add('hide'); desktop.classList.add('ready'); }, 2550);
+
+  function closeWindow() {
+    appWindow.classList.remove('show');
+    appWindow.dataset.app = '';
+    if (currentFileUrl) { URL.revokeObjectURL(currentFileUrl); currentFileUrl = null; }
+  }
+  document.getElementById('windowClose').addEventListener('click', closeWindow);
+
+  function openApp(name) {
+    startMenu.classList.remove('show');
+    if (!appInfo[name]) name = 'about';
+    appWindow.dataset.app = name;
+    windowTitle.innerHTML = `<span>${appInfo[name][0]}</span><b id="windowTitleText">${appInfo[name][1]}</b>`;
+    appWindow.classList.add('show');
+    if (currentFileUrl) { URL.revokeObjectURL(currentFileUrl); currentFileUrl = null; }
+    const renderers = {settings:renderSettings, notes:renderNotes, calculator:renderCalculator, files:renderFiles, connect:renderConnect, apps:renderApps, about:renderAbout};
+    (renderers[name] || renderAbout)();
+  }
+  document.querySelectorAll('[data-app]').forEach(button => button.addEventListener('click', () => openApp(button.dataset.app)));
+  document.getElementById('settingsQuick').addEventListener('click', () => openApp('settings'));
+  document.getElementById('themeQuick').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+  document.getElementById('startButton').addEventListener('click', () => startMenu.classList.toggle('show'));
+  document.addEventListener('click', event => {
+    if (!startMenu.contains(event.target) && !document.getElementById('startButton').contains(event.target)) startMenu.classList.remove('show');
+  });
+  document.getElementById('appSearch').addEventListener('input', event => {
+    const term = event.target.value.toLowerCase();
+    document.querySelectorAll('.launcher-item').forEach(item => item.hidden = !item.textContent.toLowerCase().includes(term));
+  });
+
+  function renderSettings() {
+    windowBody.innerHTML = `
+      <p class="app-description">Atur tampilan Android Dex sesuai suasana dan kenyamananmu. Pilihan tema akan disimpan otomatis di perangkat.</p>
+      <div class="setting-row"><div><strong>Appearance</strong><small>Pilih mode tampilan desktop</small></div><div class="segmented"><button data-theme-choice="dark">☾ Dark</button><button data-theme-choice="light">☼ Light</button></div></div>
+      <div class="setting-row"><div><strong>Cinematic intro</strong><small>Tampilkan animasi pembuka saat aplikasi dibuka</small></div><button class="secondary-btn" id="replayIntro">Putar ulang</button></div>
+      <div class="setting-row"><div><strong>Desktop version</strong><small>Android Dex Phase 2 · Local desktop shell</small></div><span style="color:var(--good);font-size:10px">Ready</span></div>`;
+    windowBody.querySelectorAll('[data-theme-choice]').forEach(button => {
+      button.classList.toggle('selected', button.dataset.themeChoice === root.dataset.theme);
+      button.addEventListener('click', () => setTheme(button.dataset.themeChoice));
+    });
+    document.getElementById('replayIntro').addEventListener('click', () => {
+      closeWindow(); desktop.classList.remove('ready'); intro.classList.remove('hide');
+      setTimeout(() => { intro.classList.add('hide'); desktop.classList.add('ready'); }, 2550);
+    });
+  }
+
+  function renderNotes() {
+    let saved = ''; try { saved = localStorage.getItem('androidDexNotes') || ''; } catch (_) {}
+    windowBody.innerHTML = `<p class="app-description">Catatan pribadi yang tersimpan otomatis di perangkat ini.</p><textarea class="notes-area" id="notesInput" placeholder="Mulai tulis catatanmu di sini…"></textarea><div class="save-state" id="notesStatus">Siap digunakan</div>`;
+    const input = document.getElementById('notesInput'); input.value = saved;
+    input.addEventListener('input', () => {
+      try { localStorage.setItem('androidDexNotes', input.value); document.getElementById('notesStatus').textContent = '✓ Tersimpan otomatis'; }
+      catch (_) { document.getElementById('notesStatus').textContent = 'Penyimpanan tidak tersedia'; }
+    });
+  }
+
+  function renderCalculator() {
+    windowBody.innerHTML = `<p class="app-description">Kalkulator sederhana untuk hitungan sehari-hari.</p><input class="calc-display" id="calcDisplay" value="0" readonly aria-label="Hasil kalkulator"><div class="calc-grid" id="calcGrid">${['AC','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','＋','±','0','.','='].map((key,i)=>`<button class="${[2,3,7,11,15].includes(i)?'operator':''} ${key==='='?'equals':''}" data-key="${key}">${key}</button>`).join('')}</div>`;
+    const display = document.getElementById('calcDisplay'); let expr = '';
+    document.getElementById('calcGrid').addEventListener('click', event => {
+      const key = event.target.dataset.key; if (!key) return;
+      if (key === 'AC') expr = '';
+      else if (key === '⌫') expr = expr.slice(0,-1);
+      else if (key === '=') { try { expr = String(parseMath(expr)); } catch (_) { expr = ''; display.value = 'Error'; return; } }
+      else if (key === '±') { if (expr.startsWith('-')) expr = expr.slice(1); else expr = '-' + expr; }
+      else { const map = {'÷':'/','×':'*','−':'-','＋':'+'}; expr += map[key] || key; }
+      display.value = expr || '0';
+    });
+  }
+  function parseMath(source) {
+    const s = source.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/＋/g,'+').replace(/%/g,'/100');
+    if (!s || !/^[0-9+\-*/().\s]+$/.test(s)) throw new Error('Invalid');
+    let i = 0;
+    function number(){let start=i;while(/[0-9.]/.test(s[i]||''))i++;if(start===i)throw new Error('Number');const v=Number(s.slice(start,i));if(!Number.isFinite(v))throw new Error('Number');return v;}
+    function factor(){if(s[i]==='+'){i++;return factor()}if(s[i]==='-'){i++;return -factor()}if(s[i]==='('){i++;const v=expr();if(s[i++]!==')')throw new Error('Paren');return v}return number();}
+    function term(){let v=factor();while(s[i]==='*'||s[i]==='/'){const op=s[i++],n=factor();v=op==='*'?v*n:v/n}return v;}
+    function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const op=s[i++],n=term();v=op==='+'?v+n:v-n}return v;}
+    const result=expr();if(i!==s.length||!Number.isFinite(result))throw new Error('Invalid');return Number(result.toFixed(8));
+  }
+
+  function renderFiles() {
+    const items = selectedFiles.map((file,index) => `<div class="file-item"><span class="file-icon">${file.type.startsWith('image/')?'▧':file.type.startsWith('text/')?'▤':'▣'}</span><div class="file-meta"><strong>${escapeHtml(file.name)}</strong><small>${formatBytes(file.size)} · ${escapeHtml(file.type || 'Unknown type')}</small></div><button class="secondary-btn" data-open-file="${index}">Open</button></div>`).join('');
+    windowBody.innerHTML = `<p class="app-description">Pilih file menggunakan pemilih dokumen Android. File tidak diunggah ke mana pun; akses hanya untuk file yang kamu pilih.</p><div class="file-toolbar"><button class="primary-btn" id="pickFiles">＋ Pilih file dari perangkat</button><button class="secondary-btn" id="clearFiles">Bersihkan daftar</button></div><div class="file-list">${items || '<div class="file-empty">▤<br>Belum ada file dipilih.<br><small>Tekan “Pilih file dari perangkat” untuk mulai.</small></div>'}</div><div id="filePreview"></div>`;
+    document.getElementById('pickFiles').addEventListener('click', () => filePicker.click());
+    document.getElementById('clearFiles').addEventListener('click', () => { selectedFiles=[]; renderFiles(); });
+    windowBody.querySelectorAll('[data-open-file]').forEach(button => button.addEventListener('click', () => previewFile(selectedFiles[Number(button.dataset.openFile)])));
+  }
+  filePicker.addEventListener('change', () => {
+    selectedFiles = Array.from(filePicker.files || []); renderFiles();
+    if (selectedFiles.length) showToast(`${selectedFiles.length} file dipilih`);
+  });
+  function previewFile(file) {
+    const target = document.getElementById('filePreview'); if (!target || !file) return;
+    if (currentFileUrl) { URL.revokeObjectURL(currentFileUrl); currentFileUrl=null; }
+    target.innerHTML = `<div class="file-preview"><strong>${escapeHtml(file.name)}</strong><div id="previewContent" style="margin-top:10px;color:var(--muted)">Membuka file…</div></div>`;
+    const content = document.getElementById('previewContent');
+    if (file.type.startsWith('image/')) { currentFileUrl=URL.createObjectURL(file); const image=document.createElement('img');image.src=currentFileUrl;image.alt=file.name;content.replaceChildren(image); }
+    else if (file.type.startsWith('text/') || /\.(txt|json|md|csv|log|html|xml)$/i.test(file.name)) {
+      if (file.size > 1024*1024) { content.textContent='Pratinjau teks dibatasi sampai 1 MB.';return; }
+      const reader=new FileReader();reader.onload=()=>{const pre=document.createElement('pre');pre.textContent=String(reader.result||'');content.replaceChildren(pre)};reader.onerror=()=>content.textContent='File tidak bisa dibaca.';reader.readAsText(file);
+    } else content.textContent=`Pratinjau belum tersedia untuk tipe file ini. Ukuran: ${formatBytes(file.size)}.`;
+  }
+  function renderConnect() {
+    const online = navigator.onLine;
+    windowBody.innerHTML = `<p class="app-description">Panel koneksi Android Dex. Status di bawah menunjukkan koneksi internet perangkat, bukan status screen mirroring.</p><div class="connect-state"><span class="status-dot" style="background:${online?'var(--good)':'#d99a51'}"></span><strong>${online?'Perangkat terhubung ke jaringan':'Perangkat sedang offline'}</strong><p>${online?'Koneksi jaringan terdeteksi.':'Aktifkan Wi-Fi atau data seluler untuk menggunakan fitur online.'}</p></div><button class="secondary-btn" id="refreshNetwork">↻ Periksa lagi</button><div class="info-note"><strong>Wireless display & Windows receiver</strong><br>Belum aktif di build ini. Fitur tersebut memerlukan modul streaming dan aplikasi receiver PC yang akan dikembangkan pada tahap berikutnya. Aplikasi ini tidak mengaku sudah mengirim tampilan ke laptop.</div><div class="info-note"><strong>USB connection</strong><br>Kabel USB bisa dipakai sebagai jalur data setelah modul koneksi dan receiver dibuat. Kabel saja tidak membuat ponsel tanpa video-out mengeluarkan HDMI.</div>`;
+    document.getElementById('refreshNetwork').addEventListener('click',()=>{updateClock();renderConnect();showToast('Status jaringan diperbarui')});
+  }
+  function renderApps() {
+    windowBody.innerHTML = `<p class="app-description">Aplikasi bawaan yang sudah bisa dipakai di Android Dex.</p><div class="launcher-grid">${[['files','▤','File Manager'],['notes','▧','Notes'],['calculator','＋','Calculator'],['settings','⚙','Settings'],['connect','⌁','Connect'],['about','✦','About Dex']].map(([id,icon,label])=>`<button class="launcher-item" data-launch="${id}"><span>${icon}</span>${label}</button>`).join('')}</div>`;
+    windowBody.querySelectorAll('[data-launch]').forEach(button=>button.addEventListener('click',()=>openApp(button.dataset.launch)));
+  }
+  function renderAbout() {
+    windowBody.innerHTML = `<p class="app-description">Android Dex adalah lingkungan desktop eksperimental untuk Android.</p><div class="setting-row"><div><strong>Build</strong><small>Phase 2 · Desktop shell upgrade</small></div><span style="font-size:10px;color:var(--good)">Active</span></div><div class="setting-row"><div><strong>Theme engine</strong><small>Dark / Light with local preference</small></div><span style="font-size:10px">Ready</span></div><div class="setting-row"><div><strong>Built-in apps</strong><small>Files, Notes, Calculator, Settings</small></div><span style="font-size:10px">6 modules</span></div><div class="info-note">Fitur yang butuh layanan Android, streaming real-time, atau aplikasi receiver PC tetap memerlukan pengembangan native tambahan.</div>`;
+  }
+  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function formatBytes(bytes) { if (!bytes) return '0 B'; const units=['B','KB','MB','GB'];const i=Math.min(Math.floor(Math.log(bytes)/Math.log(1024)),3);return `${(bytes/Math.pow(1024,i)).toFixed(i?1:0)} ${units[i]}`; }
+})();
 </script>
 </body>
 </html>

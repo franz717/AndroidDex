@@ -1,41 +1,37 @@
-# Android Dex — Phase 1
+# Android Dex — Phase 2 Upgrade
 
-## Isi Phase 1
-- Android application shell (Java + WebView)
-- Cinematic Android Dex intro
-- Futuristic responsive desktop landing screen
-- Basic taskbar and placeholder launch cards
-- GitHub Actions workflow to compile a debug APK
+## Fitur yang tersedia
+- Cinematic intro dengan background hitam dan tulisan putih.
+- Mode Dark dan Light, termasuk warna system bar Android; pilihan disimpan otomatis.
+- Desktop responsive dengan taskbar, Start Menu, pencarian aplikasi, dan jam/tanggal.
+- File Manager: membuka pemilih dokumen Android, memilih beberapa file, serta melihat pratinjau gambar dan file teks.
+- Notes: menyimpan catatan otomatis di penyimpanan lokal aplikasi.
+- Calculator: operasi dasar dan tanda kurung.
+- Settings: ganti tema dan putar ulang cinematic intro.
+- Connect: pemeriksaan status online/offline dan keterangan status fitur koneksi.
+- GitHub Actions untuk membuat debug APK.
 
-## Persiapan di Termux
-Install Git:
+## Build APK dari Termux melalui GitHub Actions
+Build Android SDK dilakukan di GitHub Actions, jadi Android SDK penuh tidak perlu dipasang di HP.
+
+1. Ekstrak folder project.
+2. Masuk ke folder `AndroidDex-Phase1` di Termux.
+3. Jalankan:
+
 ```bash
-pkg update && pkg upgrade -y
-pkg install git -y
-```
-
-## Build APK
-Build dilakukan melalui GitHub Actions agar tidak perlu memasang Android SDK penuh di HP.
-
-1. Buat repository GitHub baru bernama `AndroidDex`.
-2. Ekstrak ZIP project ini.
-3. Dari folder `AndroidDex-Phase1`, jalankan:
-```bash
-git init
+git status
 git add .
-git commit -m "Android Dex Phase 1"
-git branch -M main
-git remote add origin https://github.com/USERNAME/AndroidDex.git
-git push -u origin main
+git commit -m "Android Dex Phase 2 upgrade"
+git push
 ```
-Ganti `USERNAME` dengan username GitHub milikmu.
-4. Buka repository GitHub → tab Actions.
-5. Pilih workflow `Build Android Dex APK` → Run workflow jika belum berjalan otomatis.
-6. Setelah selesai, buka hasil workflow → Artifacts → unduh `AndroidDex-debug-apk`.
-7. Ekstrak artifact dan install `app-debug.apk` di HP.
 
-## Catatan
-- Ini debug APK untuk pengujian, belum APK release bertanda tangan.
-- Phase 1 belum mengirim tampilan HP ke monitor/laptop.
-- Koneksi Wi-Fi dan USB, Windows receiver, serta kontrol input akan dibuat pada fase berikutnya.
-- Jangan mengaktifkan USB debugging untuk komputer yang tidak dipercaya.
+4. Buka `https://github.com/USERNAME/AndroidDex/actions`.
+5. Pilih workflow **Build Android Dex APK**. Workflow berjalan otomatis setelah push ke branch `main`.
+6. Buka run terbaru yang berstatus hijau, lalu unduh artifact **AndroidDex-debug-apk**.
+7. Ekstrak artifact dan pasang `app-debug.apk` di Android.
+
+## Catatan kemampuan
+- File Manager hanya membaca file yang dipilih sendiri melalui pemilih dokumen Android. File tidak diunggah ke server.
+- Notes disimpan lokal di WebView menggunakan localStorage. Menghapus data aplikasi dapat menghapus catatan.
+- Connect saat ini memeriksa status jaringan perangkat. Wireless screen mirroring, aplikasi Windows receiver, dan jalur USB data belum diimplementasikan pada build ini.
+- Build yang dihasilkan workflow adalah debug APK untuk pengujian, belum release APK bertanda tangan.
