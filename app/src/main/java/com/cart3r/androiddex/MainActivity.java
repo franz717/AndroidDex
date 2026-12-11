@@ -98,7 +98,7 @@ public class MainActivity extends Activity {
     }
 
     @SuppressWarnings("deprecation")
-    private void setImmersive(boolean enabled) {
+    private void applyImmersiveMode(boolean enabled) {
         immersiveEnabled = enabled;
         View decor = getWindow().getDecorView();
         int flags = decor.getSystemUiVisibility();
@@ -121,7 +121,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setImmersive(final boolean enabled) {
-            runOnUiThread(() -> MainActivity.this.setImmersive(enabled));
+            runOnUiThread(() -> MainActivity.this.applyImmersiveMode(enabled));
         }
 
         @JavascriptInterface
@@ -174,7 +174,7 @@ public class MainActivity extends Activity {
                 value -> {
                     if ("false".equals(value)) {
                         if (immersiveEnabled) {
-                            setImmersive(false);
+                            applyImmersiveMode(false);
                         } else {
                             finish();
                         }
